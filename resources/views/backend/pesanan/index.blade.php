@@ -367,13 +367,13 @@
                                     <i class="mdi mdi-pencil-outline"></i>
                                 </a>
 
-                                <a href="{{ route('admin.pesanan.invoice', $pesanan->id) }}" 
-                                   class="btn btn-action-icon btn-outline-success" 
-                                   target="_blank" 
-                                   data-bs-toggle="tooltip" 
-                                   title="Cetak Invoice">
-                                    <i class="mdi mdi-printer"></i>
-                                </a>
+<a href="{{ route('admin.pesanan.invoice.preview', $pesanan->id) }}" 
+   class="btn btn-action-icon btn-outline-success" 
+   target="_blank" 
+   data-bs-toggle="tooltip" 
+   title="Preview & Cetak Invoice">
+    <i class="mdi mdi-printer"></i>
+</a>
 
                                 <form action="{{ route('admin.pesanan.destroy', $pesanan->id) }}" method="POST" class="d-inline">
                                     @csrf

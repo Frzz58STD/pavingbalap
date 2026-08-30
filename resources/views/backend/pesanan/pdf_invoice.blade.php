@@ -176,7 +176,7 @@
                 <div class="company-name">KARYO JOYO PAVING</div>
                 <div class="company-details mt-1">
                     Mojolegi, Karangtengah, Imogiri, Bantul<br>
-                    <i class="mdi mdi-phone"></i> 083147712313| <i class="mdi mdi-email"></i> info@tokousaha.com
+                    <i class="mdi mdi-phone"></i> 083147712313| <i class="mdi mdi-email"></i> karyojoyopaving@gmail.com
                 </div>
             </div>
             <div class="col-6 text-right">

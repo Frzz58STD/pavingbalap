@@ -498,25 +498,20 @@ class PesananController extends Controller
 
 
 //inovis
-public function downloadInvoice($id)
+public function previewInvoice($id)
 {
-    // Ambil data pesanan beserta relasi pelanggan dan detail produknya
     $pesanan = Pesanan::with(['pelanggan', 'produk'])->findOrFail($id);
-
-    $pdf = Pdf::loadView('backend.pesanan.pdf_invoice', compact('pesanan'))
-              ->setPaper('a4', 'portrait');
-
-    return $pdf->download('Invoice-' . $pesanan->no_resi . '.pdf');
+    
+    // Menampilkan halaman Blade khusus preview
+    return view('backend.pesanan.invoice-preview', compact('pesanan'));
 }
 
-public function downloadSuratJalan($id)
+public function printInvoice($id)
 {
     $pesanan = Pesanan::with(['pelanggan', 'produk'])->findOrFail($id);
-
-    $pdf = Pdf::loadView('backend.pesanan.pdf_surat_jalan', compact('pesanan'))
-              ->setPaper('a4', 'portrait');
-
-    return $pdf->download('Surat-Jalan-' . $pesanan->no_resi . '.pdf');
+    
+    // Return view invoice siap cetak
+    return view('backend.pesanan.invoice-print', compact('pesanan'));
 }
 
 

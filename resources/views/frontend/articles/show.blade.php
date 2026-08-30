@@ -58,10 +58,10 @@
                     @endif
 
                     {{-- ISI KONTEN ARTIKEL --}}
-                    <div class="article-body">
-                        {!! nl2br(e($article->content)) !!}
-                    </div>
-
+                   <div class="article-body">
+                   {!! $article->content !!}
+                </div>
+                
                     {{-- BOTTOM ACTIONS --}}
                     <div class="article-footer-action">
                         <a href="{{ route('frontend.articles.index') }}" class="btn-back-article">

@@ -52,7 +52,7 @@
                             </div>
                         @endforeach
                     </div>
-                    
+               
                     {{-- Navigasi Controls --}}
                     <div class="pb-swiper-controls">
                         <div class="swiper-button-prev pb-swiper-nav"></div>
@@ -66,7 +66,12 @@
                 </div>
             @endif
         </div>
-
+     <div class="pb-artikel-action">
+                    <a href="{{ route('frontend.articles.index') }}" class="btn-all-articles">
+                        <span>Lihat Semua Artikel</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
     </div>
 </section>
 
@@ -110,6 +115,47 @@
 <style>/* =========================================
    ARTIKEL SECTION (CAROUSEL UI)
 ========================================= */
+
+
+/* =========================================
+   BUTTON LIHAT SEMUA ARTIKEL
+========================================= */
+.pb-artikel-action {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.btn-all-articles {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 28px;
+    border-radius: 99px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    color: #38bdf8;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(8px);
+}
+
+.btn-all-articles svg {
+    transition: transform 0.3s ease;
+}
+
+.btn-all-articles:hover {
+    background: #38bdf8;
+    color: #030712;
+    border-color: #38bdf8;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-all-articles:hover svg {
+    transform: translateX(4px);
+}
 .pb-artikel-section {
     padding: 80px 0 100px;
     background-color: #030712;

@@ -36,8 +36,10 @@ Route::get('/rekap/export-excel', [RekapController::class, 'exportExcel'])->name
 // Inpoiss
 Route::middleware(['auth', 'permission:view-pesanan'])->prefix('admin')->name('admin.')->group(function () {
     // Route cetak/download Invoice & Surat Jalan
-    Route::get('/pesanan/{id}/invoice', [PesananController::class, 'downloadInvoice'])->name('pesanan.invoice');
-    Route::get('/pesanan/{id}/surat-jalan', [PesananController::class, 'downloadSuratJalan'])->name('pesanan.surat-jalan');
+  Route::get('/pesanan/{id}/invoice/preview', [PesananController::class, 'previewInvoice'])->name('pesanan.invoice.preview');
+    
+    // Route khusus cetak (langsung trigger window.print / stream PDF)
+    Route::get('/pesanan/{id}/invoice/print', [PesananController::class, 'printInvoice'])->name('pesanan.invoice.print');
 });
 
 Route::prefix('admin')
