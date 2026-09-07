@@ -286,6 +286,19 @@
                         </div>
                     </div>
 
+                    {{-- CATATAN --}}
+                    <div class="mb-4">
+                        <label class="form-label-modern">Catatan</label>
+                        <textarea 
+                            name="catatan" 
+                            id="catatan" 
+                            class="form-control form-control-modern" 
+                            rows="3" 
+                            maxlength="1000"
+                            placeholder="Catatan tambahan untuk pesanan ini (opsional)."
+                        >{{ old('catatan') }}</textarea>
+                    </div>
+
                     <hr class="my-4" style="border-color: rgba(255, 255, 255, 0.08);">
 
                     {{-- BUTTONS --}}

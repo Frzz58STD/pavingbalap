@@ -9,8 +9,6 @@ class Pesanan extends Model
 {
     use HasFactory;
 
-    protected $table = 'pesanans';
-
     protected $fillable = [
         'pelanggan_id',
         'produk_id',
@@ -22,42 +20,25 @@ class Pesanan extends Model
         'pelunasan',
         'status',
         'tanggal_pesan',
+        'catatan',
     ];
 
     protected $casts = [
-        'jumlah' => 'decimal:2',
-        'harga' => 'decimal:2',
-        'total' => 'decimal:2',
-        'dp' => 'decimal:2',
-        'pelunasan' => 'decimal:2',
+        'jumlah'        => 'decimal:2',
+        'harga'         => 'decimal:2',
+        'total'         => 'decimal:2',
+        'dp'            => 'decimal:2',
+        'pelunasan'     => 'decimal:2',
         'tanggal_pesan' => 'datetime',
     ];
 
-    /*
-    |--------------------------------------------------------------------------
-    | RELASI PELANGGAN
-    |--------------------------------------------------------------------------
-    */
-
     public function pelanggan()
     {
-        return $this->belongsTo(
-            Pelanggan::class,
-            'pelanggan_id'
-        );
+        return $this->belongsTo(Pelanggan::class);
     }
-
-    /*
-    |--------------------------------------------------------------------------
-    | RELASI PRODUK
-    |--------------------------------------------------------------------------
-    */
 
     public function produk()
     {
-        return $this->belongsTo(
-            Produk::class,
-            'produk_id'
-        );
+        return $this->belongsTo(Produk::class);
     }
 }
